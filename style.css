@@ -1,0 +1,52 @@
+:root { --bg:#211D1A; --card:#302922; --gold:#B49A70; --text:#E5D9C5; --muted:#A99A82; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: "Noto Serif KR", serif; line-height: 1.75; word-break: keep-all; }
+header, main { max-width: 640px; margin: 0 auto; padding: 16px 20px; }
+header { display: flex; justify-content: space-between; border-bottom: 1px solid #4a4035; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.logo, .nav, .sub, h1 { font-family: "Cormorant Garamond", "Noto Serif KR", serif; letter-spacing: .08em; }
+.logo { color: var(--gold); font-size: 1.3rem; font-weight: 700; }
+.nav { color: var(--muted); }
+.logo:hover, .nav:hover { color: var(--text); }
+.page { display: none; text-align: center; padding: 24px 0; }
+.page.active { display: block; animation: fade .35s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } }
+h1 { font-size: 2.1rem; line-height: 1.3; }
+h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: 14px; }
+p { margin: 12px 0; }
+.sub { color: var(--gold); }
+.meta, .note { color: var(--muted); font-size: .85rem; }
+.btn { display: inline-block; margin-top: 16px; padding: 13px 36px; background: var(--gold); color: var(--bg); border: 1px solid var(--gold); border-radius: 2px; font-weight: 600; transition: .2s; }
+.btn:hover:not(:disabled) { filter: brightness(1.12); }
+.btn:disabled { opacity: .35; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--gold); }
+.card { background: var(--card); border: 1px solid #4a4035; border-radius: 4px; padding: 24px 18px; margin: 18px 0; text-align: left; }
+.progress-info { display: flex; justify-content: space-between; color: var(--muted); font-size: .9rem; }
+.progress { height: 4px; background: var(--card); margin-top: 6px; }
+#bar { height: 100%; background: var(--gold); transition: width .3s; }
+#card { animation: fade .3s ease; }
+#question { min-height: 4em; text-align: center; }
+.choice { display: block; width: 100%; margin-top: 8px; padding: 11px 14px; border: 1px solid #5a4e40; border-radius: 2px; text-align: left; transition: .2s; }
+@media (hover: hover) { .choice:hover { border-color: var(--gold); } }
+.choice[aria-checked="true"] { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+.row { display: flex; justify-content: space-between; }
+.chart-box { position: relative; height: 340px; padding: 8px; }
+.trait { text-align: left; margin: 18px 0; }
+.trait header { padding: 0; border: 0; }
+.meter { height: 6px; background: var(--card); }
+.meter div { height: 100%; background: var(--gold); }
+.quote { text-align: center; border-color: var(--gold); }
+@media (min-width: 600px) { h1 { font-size: 2.8rem; } .card { padding: 32px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.portrait { position: relative; max-width: 340px; margin: 0 auto 28px; border-radius: 6px; overflow: hidden; background: #1a1512; box-shadow: 0 12px 32px rgba(0,0,0,.55); }
+.portrait img { display: block; width: 100%; aspect-ratio: 289 / 368; }
+/* 그림에서 해설로 이어지는 부분의 그림자 */
+.portrait figcaption { position: relative; margin-top: -90px; padding: 56px 12px 22px; background: linear-gradient(transparent, rgba(26,21,18,.85) 45%, #1a1512 75%); }
+.portrait strong { display: block; font-size: 1.25rem; font-weight: 600; }
+.portrait span { display: block; margin-top: 6px; white-space: pre-line; font-size: .95rem; }
+.portrait::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 28px 6px rgba(15,11,9,.75); pointer-events: none; }
+.cover { position: relative; margin-bottom: 24px; border-radius: 6px; overflow: hidden; }
+.cover img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 45% 50%; }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, var(--bg)); box-shadow: inset 0 0 30px 8px rgba(15,11,9,.7); }
+@media (min-width: 600px) { .cover img { aspect-ratio: 16 / 9; } }

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PERSONA LAB | 당신의 페르소나는?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <button class="logo" data-go="intro">PERSONA LAB</button>
+    <button class="nav" data-go="about">ABOUT</button>
+  </header>
+
+  <main>
+    <section id="intro" class="page active">
+      <div class="cover"><img id="cover" alt="가면과 책에 둘러싸여 턱을 괸 청년"></div>
+      <h1>당신의 페르소나는?</h1>
+      <p class="sub">WHO ARE YOU BEHIND THE MASK?</p>
+      <p>다자이 오사무의 『인간실격』은 타인 앞에서 쓰는 가면과 그 안의 마음을 들여다봅니다.<br>25개의 문항을 따라 지금 나의 성향을 살펴보세요.</p>
+      <button class="btn" id="start">검사 시작</button>
+      <p class="meta">총 25문항 · 약 3~4분</p>
+      <p class="note">교육·체험용 자체 제작 검사이며, 실제 심리 진단이 아닙니다.<br>답변은 저장되거나 서버로 전송되지 않습니다.</p>
+    </section>
+
+    <section id="test" class="page">
+      <div class="progress-info"><span id="number"></span><span id="percent"></span></div>
+      <div class="progress" role="progressbar" aria-label="검사 진행률"><div id="bar"></div></div>
+      <div class="card" id="card">
+        <h2 id="question"></h2>
+        <div id="choices" role="radiogroup" aria-labelledby="question"></div>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="prev">이전</button>
+        <button class="btn" id="next">다음</button>
+      </div>
+    </section>
+
+    <section id="result" class="page">
+      <figure class="portrait">
+        <img id="portrait" alt="">
+        <figcaption>
+          <strong id="portrait-title"></strong>
+          <span id="portrait-line"></span>
+        </figcaption>
+      </figure>
+      <p class="sub">YOUR PERSONA</p>
+      <h1 id="type-en"></h1>
+      <h2 id="type-ko"></h2>
+      <p id="type-desc"></p>
+      <p class="meta" id="type-rule"></p>
+      <div class="card quote">
+        <p class="sub">『인간실격』 속의 나</p>
+        <h2 id="char-name"></h2>
+        <p id="char-desc"></p>
+      </div>
+      <div class="card quote">
+        <p class="sub">이 유형이 떠올리게 하는 인물</p>
+        <p id="people"></p>
+        <p class="note">대중적 이미지와 작품을 바탕으로 고른 것으로, 해당 인물의 실제 검사 결과가 아닙니다.</p>
+      </div>
+      <div class="card chart-box"><canvas id="radar" aria-label="빅파이브 레이더 차트"></canvas></div>
+      <div id="traits"></div>
+      <p class="note">점수는 우열이 아니라 각 성향의 상대적인 정도를 나타냅니다.</p>
+      <div class="card quote"><p class="sub">성찰 질문</p><p id="reflect"></p></div>
+      <button class="btn" id="restart">처음부터 다시 검사하기</button>
+    </section>
+
+    <section id="about" class="page">
+      <h1>ABOUT</h1>
+      <div class="card">
+        <h2>빅파이브 모델</h2>
+        <p>성격을 개방성, 성실성, 외향성, 우호성, 신경성의 다섯 차원으로 설명하는 심리학 모델입니다. 사람을 몇 가지 상자에 나누기보다 각 차원의 '정도'를 봅니다.</p>
+      </div>
+      <div class="card">
+        <h2>요조와 페르소나</h2>
+        <p>『인간실격』의 주인공 요조는 사람들을 이해하기 어렵고 두렵게 느끼며, 익살스러운 모습을 연기해 관계를 이어 갑니다. 밖으로 보이는 얼굴과 안의 마음이 멀어지는 모습은, 사회 속에서 쓰는 가면을 뜻하는 '페르소나' 개념과 이어 읽을 수 있습니다.</p>
+      </div>
+      <div class="card">
+        <h2>꼭 알아 두세요</h2>
+        <p>빅파이브는 페르소나 자체를 측정하는 모델이 아닙니다. 이 사이트의 열 가지 유형은 점수 조합을 바탕으로 부스 체험을 위해 만든 해석이며, 문항 역시 정식으로 타당화된 검사가 아닙니다.</p>
+      </div>
+      <button class="btn" data-go="intro" id="back">처음으로</button>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="questions.js"></script>
+  <script src="results.js"></script>
+  <script src="images.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
